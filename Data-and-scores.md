@@ -61,8 +61,8 @@ The actual archive list and exact sizes are in [data_manifest.json](https://gith
 
 The standard LDSC inputs and unchanged published reference files are documented by the standard-comparison workflow. The original Broad URLs may move; any archived mirror must retain the standard numerical files and exact checksum provenance. Our custom signed reference is never substituted when a standard LDSC download fails.
 
-See [DATA_RIGHTS.md](DATA_RIGHTS) for original-source attribution, mixed source rights, and the public GSCAN release's exclusion of 23andMe. The scripts and documentation are in GitHub; numerical archives are intended for Zenodo. Account authorization is complete, but the upload is incomplete and the record is not yet published. DOI `10.5281/zenodo.23977299` is reserved for the draft; it must not be treated as an available download until publication is verified.
+See [DATA_RIGHTS.md](DATA_RIGHTS) for original-source attribution, mixed source rights, and the public GSCAN release's exclusion of 23andMe. The scripts and documentation are in GitHub; all numerical archives are public on [Zenodo](https://zenodo.org/records/23977299), DOI `10.5281/zenodo.23977299`. Follow the [download instructions](Home#data-release-status) to obtain the checksum-pinned scores and GWAS files.
 
 ---
 
-[Repository source for this page](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/Data-and-scores.md). Run the tutorial commands from a GCMSEM repository checkout.
+[Repository source for this page](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/Data-and-scores.md)
