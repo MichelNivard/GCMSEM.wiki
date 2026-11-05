@@ -101,4 +101,4 @@ Compressed bytes can differ because stock gzip headers contain timestamps.
 
 ---
 
-[Repository source for this page](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/Standard-LDSC-environment.md). Run the tutorial commands from a GCMSEM repository checkout.
+[Repository source for this page](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/Standard-LDSC-environment.md)
