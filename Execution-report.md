@@ -55,11 +55,15 @@ The R-native height/weight estimation was rerun from the prepared GWAS files: it
 
 Starting from the original Neale Lab height and weight downloads also retained 1,074,059 common tags. After the tutorial adapter and R estimation, the moment table, sampling covariance and correlation matrix were exactly identical to the prepared-file route. All three height/weight refits reproduced the reference results.
 
-The correlation tutorial now calls `estimate_moments()` on all 15 GWAS tables. This run took 858.7 seconds, retained 1,012,060 common SNPs and used 200 genomic deletions. Its correlation matrix was exactly equal to the archived matrix. The potentially affected palindromic tags were already absent from the 15-trait intersection; the earlier suggestion that the normal route necessarily uses three fewer common SNPs was incorrect. The [console transcript](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/output/correlation-comparison.txt) and [scatterplot](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/figures/correlation-scatterplot.png) now come from this executed estimation workflow.
+The correlation tutorial now calls `estimate_moments()` on all 15 GWAS tables. This run took 858.7 seconds, retained 1,012,060 common SNPs and used 200 genomic deletions. Its correlation matrix was exactly equal to the archived matrix. The potentially affected palindromic tags were already absent from the 15-trait intersection; the earlier suggestion that the normal route necessarily uses three fewer common SNPs was incorrect. The [console transcript](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/output/correlation-comparison.txt) and [scatterplot](https://raw.githubusercontent.com/MichelNivard/GCMSEM/main/tutorials/figures/correlation-scatterplot.png) now come from this executed estimation workflow.
 
 All six model diagrams are generated directly from the corresponding R model objects by [plot_models.R](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/plot_models.R). The updated [causal transcript](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/output/causal-reference.txt) reports fit diagnostics first and the conditional reciprocal BMI/SBP paths.
 
 The external release preserves the original numerical archives and provenance. New software, diagrams, transcripts and tests are versioned with R 0.3.0 in this repository.
+
+## Kurtosis and effective polygenicity
+
+The [polygenicity tutorial](Polygenicity) executes GCMSEM and unmodified original S-LD4M on the same 15 traits and 1,012,000 common HM3 tags. The Z-squared input comparison has Pearson r = 0.9651; the supported BETA-squared sensitivity run has r = 0.6210. Full one-SE plots and diagnostic flags accompany the point estimates. A separate known-LD simulation checks two Gaussian-mixture architectures; this is not an interval-coverage experiment. See the [execution record](https://github.com/MichelNivard/GCMSEM/blob/main/docs/polygenicity-validation.json) for counts, hashes and limitations.
 
 ---
 
