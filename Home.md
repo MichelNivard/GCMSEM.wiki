@@ -9,7 +9,7 @@ GCMSEM estimates genetic moments from GWAS summary statistics and fits user-defi
 | [Working with R results](R-results) | Inspect objects, check fit with Q and its approximate uncertainty, interpret warnings and save results. |
 | [Height/weight and BMI/SBP](Causal-examples) | Obtain real GWAS summary statistics, estimate moments, draw six models and assess fit before interpreting paths. |
 | [Fifteen-trait correlations](Fifteen-trait-correlations) | Compute a full genetic-correlation matrix from GWAS files, run standard LDSC, and compare 105 pairs in R. |
-| [Kurtosis and polygenicity](Polygenicity) | Run standalone `estimate_polygenicity()` in R, inspect uncertainty and influential blocks, then study the 15-trait S-LD4M validation comparison. |
+| [Kurtosis and polygenicity](Polygenicity) | Run `estimate_polygenicity()` for height, use depression to diagnose weak precision, then study the 15-trait S-LD4M validation comparison. |
 | [Data and scores](Data-and-scores) | Understand the precomputed HapMap3-tag scores, input datasets and download checksums. |
 | [Standard LDSC environment](Standard-LDSC-environment) | Install the original LDSC software and standard reference/weight files. |
 | [Execution report](Execution-report) | Inspect measured results, checks and validation limits. |
@@ -37,7 +37,7 @@ The standard LDSC comparison uses a separate Python 2.7 environment for original
 
 ## Data release status
 
-The numerical data are publicly available at [Zenodo, DOI 10.5281/zenodo.23977299](https://zenodo.org/records/23977299). All four archives were verified against their expected sizes and checksums. The checked-in [manifest](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/data_manifest.json) pins their exact bytes and the published record number. No Zenodo login or API token is needed to download them.
+The numerical data are publicly available at [Zenodo, DOI 10.5281/zenodo.23977299](https://zenodo.org/records/23977299). All four archives were verified against their expected sizes and checksums. The checked-in [manifest](https://github.com/MichelNivard/GCMSEM/blob/7683737c87c9ff5e7c6e7787934c58aed8cffac9/tutorials/data_manifest.json) pins their exact bytes and the published record number. No Zenodo login or API token is needed to download them.
 
 From the repository root, download and extract all four archives:
 
@@ -63,4 +63,4 @@ The causal archive supplies height, weight, raw BMI and raw SBP GWAS subsets. Th
 
 ---
 
-[Repository source for this page](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/README.md)
+[Repository source for this page](https://github.com/MichelNivard/GCMSEM/blob/7683737c87c9ff5e7c6e7787934c58aed8cffac9/tutorials/README.md)
