@@ -55,13 +55,31 @@ The R-native height/weight estimation was rerun from the prepared GWAS files: it
 
 Starting from the original Neale Lab height and weight downloads also retained 1,074,059 common tags. After the tutorial adapter and R estimation, the moment table, sampling covariance and correlation matrix were exactly identical to the prepared-file route. All three height/weight refits reproduced the reference results.
 
-The correlation tutorial now calls `estimate_moments()` on all 15 GWAS tables. This run took 858.7 seconds, retained 1,012,060 common SNPs and used 200 genomic deletions. Its correlation matrix was exactly equal to the archived matrix. The potentially affected palindromic tags were already absent from the 15-trait intersection; the earlier suggestion that the normal route necessarily uses three fewer common SNPs was incorrect. The [console transcript](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/output/correlation-comparison.txt) and [scatterplot](https://raw.githubusercontent.com/MichelNivard/GCMSEM/main/tutorials/figures/correlation-scatterplot.png) now come from this executed estimation workflow.
+The correlation tutorial now calls `estimate_moments()` on all 15 GWAS tables. This run took 858.7 seconds, retained 1,012,060 common SNPs and used 200 genomic deletions. Its correlation matrix was exactly equal to the archived matrix. The potentially affected palindromic tags were already absent from the 15-trait intersection; the earlier suggestion that the normal route necessarily uses three fewer common SNPs was incorrect. The [console transcript](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/output/correlation-comparison.txt) and [scatterplot](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/figures/correlation-scatterplot.png) now come from this executed estimation workflow.
 
 All six model diagrams are generated directly from the corresponding R model objects by [plot_models.R](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/plot_models.R). The updated [causal transcript](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/output/causal-reference.txt) reports fit diagnostics first and the conditional reciprocal BMI/SBP paths.
 
 The external release preserves the original numerical archives and provenance. New software, diagrams, transcripts and tests are versioned with R 0.3.0 in this repository.
 
 ## Kurtosis and effective polygenicity
+
+The standalone R function `estimate_polygenicity()` now starts the
+[polygenicity tutorial](Polygenicity#3-run-a-standalone-gcmsem-analysis-in-r).
+The executed depression analysis retains 1,074,026 eligible HM3 tags and gives
+an effective count of **20,269 (jackknife SE 35,513; delta SE 29,999)**. The
+returned R object includes the cumulants, full sampling covariance, intermediate
+quantities, all 200 deletions, diagnostics and logs. Source-moment and
+weak-denominator warnings remain visible. The
+[console transcript](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/output/standalone-polygenicity.txt) and
+[deletion plot](https://github.com/MichelNivard/GCMSEM/blob/main/tutorials/figures/standalone-polygenicity-deletions.png) come from that run.
+
+The new production conversion also reproduces the historical shared-SNP
+depression count **30,796 (SE 108,315)** to relative tolerance `1e-12` when given
+the same inputs. The default standalone analysis uses each trait's eligible
+SNPs independently. The comparison below retains its original shared-SNP setup.
+The [execution record](https://github.com/MichelNivard/GCMSEM/blob/main/validation/results/standalone_polygenicity.json)
+records both analyses. R 0.4.0 passes `R CMD check` with zero errors, warnings
+and notes, including 41 estimation-bridge checks; Python 0.2.0 passes 62 tests.
 
 The [polygenicity tutorial](Polygenicity) runs unmodified S-LD4M on all 15 original GWAS using the author's full 1000 Genomes reference, 75 baseline-LD annotations, supplied EW2/EW4 weights and 100 native jackknife blocks. Each GWAS is matched independently to that reference (5,250,533–6,065,283 SNPs). The native baseline-category count is reported directly. GCMSEM retains its existing HM3 analysis. Pearson r is **0.6668**, with RMSE **8,190.4** effective variants. All traits and signed annotation estimates remain available with diagnostic flags and one-SE plots.
 

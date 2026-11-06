@@ -6,7 +6,7 @@
 - [Working with R results](R-results)
 - [Height/weight and BMI/SBP](Causal-examples)
 - [Fifteen-trait correlations](Fifteen-trait-correlations)
-- [Kurtosis and polygenicity](Polygenicity)
+- [Standalone polygenicity and validation](Polygenicity)
 - [Archived shared-input diagnostic](Polygenicity-matched-input)
 - [Data and scores](Data-and-scores)
 - [Standard LDSC environment](Standard-LDSC-environment)
