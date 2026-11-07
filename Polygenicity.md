@@ -1,15 +1,15 @@
 # Estimate polygenicity in GCMSEM and comparison to S-LD4M.
 
-This tutorial statrs with explaining the relation between polyenicirty and kurtosis/the forth cumulant, then we illustrate ahow you can use `GCMSEM::estimate_polygenicity()` to analyse your own GWAS and inspect the results in R. Section 3 starts with a relatively precise height estimate, then uses a less well powwered depression GWAS to show how to diagnose a less stable result/estimate. It needs the R package, its Python engine and GCMSEM scores.
+This tutorial starts with explaining the relation between polygenicity and kurtosis/the fourth cumulant, then we illustrate how you can use `GCMSEM::estimate_polygenicity()` to analyse your own GWAS and inspect the results in R. Section 3 starts with a relatively precise height estimate, then uses a less well powered depression GWAS to show how to diagnose a less stable result/estimate. It needs the R package, its Python engine and GCMSEM scores.
 
-FInally we validate GCMSEM uses the same 15 GWAS studies as the [genetic-correlation tutorial](Fifteen-trait-correlations) and estimate effective polygenicity with both GCMSEM and S-LD4M, a deriviative of LDScore regression developed by Luke O'Connor and compare the results in R. S-LD4M relies on independent reference scores, annotations and regression weights distributed by its author. GCMSEM keeps its HapMap3 score workflow.
+Finally we validate GCMSEM uses the same 15 GWAS studies as the [genetic-correlation tutorial](Fifteen-trait-correlations) and estimate effective polygenicity with both GCMSEM and S-LD4M, a derivative of LDScore regression developed by Luke O'Connor and compare the results in R. S-LD4M relies on independent reference scores, annotations and regression weights distributed by its author. GCMSEM keeps its HapMap3 score workflow.
 
 
 ## 1. Estimating polygenicity from higher order moments
 
 O'Connor and colleagues introduced S-LD4M in [*Extreme Polygenicity of Complex Traits Is Explained by Negative Selection* (2019)](https://doi.org/10.1016/j.ajhg.2019.07.003). Their effective number of causal SNPs measures the concentration of genetic variance and incorporates/accounts for LD. Their [supplementary mathematical note](https://github.com/lukejoconnor/SLD4M/blob/dd947104cb3cb86bb8a651bf3b5abf5e5cbf46f3/polygenicity_supp.pdf) relates it to fourth moments and to a variance-weighted LD matrix.
 
-A more recent paper by O'Connor and Sella's [*Principled measures and estimates of trait polygenicity* (2026)](https://doi.org/10.1016/j.ajhg.2026.04.009), first posted in 2025, develops several measures of polygenicity, including harmonic/effective and entropy polygenicity, and estimates them with Fourier Mixture Regression (FMR). The comparison below targets the effective polygenecity measure. Second and fourth moments alone cannot determine entropy polygenicity or the literal number of nonzero effects. 
+A more recent paper by O'Connor and Sella's [*Principled measures and estimates of trait polygenicity* (2026)](https://doi.org/10.1016/j.ajhg.2026.04.009), first posted in 2025, develops several measures of polygenicity, including harmonic/effective and entropy polygenicity, and estimates them with Fourier Mixture Regression (FMR). The comparison below targets the effective polygenicity measure. Second and fourth moments alone cannot determine entropy polygenicity or the literal number of nonzero effects. 
 
 An effective polygenicity count does discount SNPs with very small contributions. For independent variants whose expected contributions to genetic variance are $v_i$, it is
 
@@ -31,7 +31,7 @@ M_{e,\mathrm{LE}}=\frac{3Mv^2}{m_4}=\frac{3M}{\gamma_2+3}.
 
 Here $M$ counts **source variants**  explicitly tagged by the LD scores. Our release has 1,719,440 sources; the HM3 regression rows are a subset of source SNPs.
 
-The factor three  in the equationfollows from the Gaussian-mixture assumption. For example, a point-normal model with a nonzero fraction $\pi$ has $\gamma_2=3/\pi-3$, giving $M_e=M\pi$. For arbitrary non-Gaussian source effects, the same transformation is a Gaussian-mixture-equivalent count, and need not equal the number of causal variants. Essentially we are estimating polygernicity as if there are two classes of SNPS those with an effect from a norma distribution, and those with zero effect. GCMSEM can estimate "degenerate" negative fourth cumulants, and variances, which result in  implausible counts. These remain visible and are accompanied by diagnostic failure information (discussed below).
+The factor three  in the equation follows from the Gaussian-mixture assumption. For example, a point-normal model with a nonzero fraction $\pi$ has $\gamma_2=3/\pi-3$, giving $M_e=M\pi$. For arbitrary non-Gaussian source effects, the same transformation is a Gaussian-mixture-equivalent count, and need not equal the number of causal variants. Essentially we are estimating polygenicity as if there are two classes of SNPS those with an effect from a normal distribution, and those with zero effect. GCMSEM can estimate "degenerate" negative fourth cumulants, and variances, which result in  implausible counts. These remain visible and are accompanied by diagnostic failure information (discussed below).
 
 LD adds another term. Write $R$ for the genotype correlation matrix, $H=\sum_i v_i$, and $\Sigma=\mathrm{diag}(v_i)$. The variance-mixture target is
 
@@ -60,9 +60,9 @@ We estimate $a_c$ using the mean second-order score among retained **HM3 tags in
 
 ## 3. Run a standalone GCMSEM analysis in R
 
-We start with an analysis of height GWAS, to learn the workflow with a relatively precise estimate. Height had the lowest relative SE among the 15 traits we use in ur tutorials. We rerun it here with the standalone function and its own eligible SNPs. We then apply exactly the same analysis to GWAS depression to understand a case where the estimator struggles.
+We start with an analysis of height GWAS, to learn the workflow with a relatively precise estimate. Height had the lowest relative SE among the 15 traits we use in our tutorials. We rerun it here with the standalone function and its own eligible SNPs. We then apply exactly the same analysis to GWAS depression to understand a case where the estimator struggles.
 
-First, if you havent already, install the GCMSEM R package **0.4.0** and Python engine **0.2.0** using the [installation instructions](Home#install). If updating an existing checkout, reinstall both packages. Keep the Python environment activated when starting R, or set the `python` argument below to its executable.
+First, if you haven't already, install the GCMSEM R package **0.4.0** and Python engine **0.2.0** using the [installation instructions](Home#install). If updating an existing checkout, reinstall both packages. Keep the Python environment activated when starting R, or set the `python` argument below to its executable.
 
 Download the checksum-verified GCMSEM LD-power scores and GWAS summary statistics from Zenodo, from the repository root:
 
@@ -133,7 +133,7 @@ print(height$details$Height$stages, row.names = FALSE, digits = 5)
        inverse_count 1.7373e-04 2.1748e-05
 ```
 
-The numerator is $3H^2$; the denominator is the fourth-cumulant sum plus the LD term defined above. `genetic_variance` is in squared GWAS phenotype units; it is a proportion of phenotypic variance only when the phenotype has unit variance (i.e. if set up apopriately it vcan serve as an estimate of heritability). `no_ld_count` is the conversion before accounting for LD; `inverse_count` is `1/effective_count`. 
+The numerator is $3H^2$; the denominator is the fourth-cumulant sum plus the LD term defined above. `genetic_variance` is in squared GWAS phenotype units; it is a proportion of phenotypic variance only when the phenotype has unit variance (i.e. if set up appropriately it can serve as an estimate of heritability). `no_ld_count` is the conversion before accounting for LD; `inverse_count` is `1/effective_count`. 
 
 These are ordinary R objects:
 
@@ -239,7 +239,7 @@ Rounded results:
 | Height | 5,756.0 | 725.1 | 706.6 | 12.6% |
 | Depression | 20,268.7 | 35,513.2 | 29,999.4 | 175.2% |
 
-Height supplies a reasonably precise point estimate for this LD reference and implied model. Depression illustrates why a returned count must be read together with its SE, denominator and source-moment diagnostics. Its uncertainty is too large, and there are two manu worrying warnings to draw a firm conclusion about its effective polygenicity. This is a deliberately chosen teaching contrast; there are better and bigger GWAS of depresion so it might be feasible to estimate effective polygenicity with those.
+Height supplies a reasonably precise point estimate for this LD reference and implied model. Depression illustrates why a returned count must be read together with its SE, denominator and source-moment diagnostics. Its uncertainty is too large, and there are two many worrying warnings to draw a firm conclusion about its effective polygenicity. This is a deliberately chosen teaching contrast; there are better and bigger GWAS of depression so it might be feasible to estimate effective polygenicity with those.
 
 ### What every diagnostic check means
 
@@ -252,7 +252,7 @@ Write $v_c$, $k_{3c}$ and $k_{4c}$ for variance, third cumulant and fourth cumul
 - **`nonpositive_bin_variance` — a source-bin variance is zero or negative.** Trigger: any $v_c\leq0$. A negative population variance is impossible; zero is a degenerate boundary where standardized moments cannot be formed. This warning checks the estimate's sign, without a significance test. Inspect the bin's `variance` and `variance_se` in `$strata`. Depression's first bin is only 0.46 SE below zero, so its warning is compatible with sampling noise around a small positive variance, and therefore likely reflect a lack of statistical power to estimate parameters needed to compute effective polygenicity. 
 
 - **`negative_fourth_cumulant_gaussian_mixture_incompatible` — a source-bin fourth cumulant is negative.** Trigger: any $k_{4c}<0$. For a zero-mean Gaussian variance mixture, $k_4=3\mathrm{Var}(\sigma^2)\geq0$. While valid distributions can have negative fourth cumulants, 
-a negative estimate conflicts with a distribution whithc 2 components, one with zero effect SNPs and another with SNPs with gaussian effects. The warning therefore indicates and implausible results. When we inspect `fourth_cumulant` and `fourth_cumulant_se`; the first three depression bins are negative but each is less than one SE below zero. This again suggests imprecise estimates and a potential lack of statistical power to estimate the effective polygenicity. In general high polygenicity means lower excess kurtosis and requires increasing power to estimate precisely.
+a negative estimate conflicts with a distribution with 2 components, one with zero effect SNPs and another with SNPs with gaussian effects. The warning therefore indicates and implausible results. When we inspect `fourth_cumulant` and `fourth_cumulant_se`; the first three depression bins are negative but each is less than one SE below zero. This again suggests imprecise estimates and a potential lack of statistical power to estimate the effective polygenicity. In general high polygenicity means lower excess kurtosis and requires increasing power to estimate precisely.
 
 - **`source_moment_inequality_violated` — the estimated variance, skewness and kurtosis are mutually inconsistent.** For bins with positive variance, the software checks $k_{4c}\geq k_{3c}^2/v_c-2v_c^2$. Equivalently, ordinary kurtosis must be at least squared skewness plus one. Strong asymmetry requires sufficiently large fourth moments. Failure means those point estimates cannot jointly describe a probability distribution. The check does not use their joint sampling covariance to test statistical significance. Depression fails in the 5–10% and 10–20% frequency bins; its negative-variance first bin is flagged separately and skipped here. 
 
@@ -270,7 +270,7 @@ a negative estimate conflicts with a distribution whithc 2 components, one with 
 
 - **`single_block_dominates_jackknife_variance` — one deletion supplies more than half the estimated count variance.** Trigger: any `variance_fraction > 0.5`. These fractions are contributions to the weighted-pseudovalue jackknife variance; they do not measure the fraction of genetic variance explained by a region. Failure means the reported uncertainty depends heavily on one genomic region. Inspect its coordinates, deletion count and denominator and investigate data quality or regional architecture before interpreting it. A dominant block is not automatically an erroneous block, and remains included. Height's largest contribution is 17.1%; depression's is 15.4% in these standalone runs.
 
-Passing all ten checks means none of these particular problems was detected. It does not verify ancestry or genome-build compatibility, between scores and GWAS, it does not mean the Gaussian-mixture interpretation is tennable, the use of tag LD averages as source LD averages is appropriate, or that confidence-interval coverage is acceptable. 
+Passing all ten checks means none of these particular problems was detected. It does not verify ancestry or genome-build compatibility, between scores and GWAS, it does not mean the Gaussian-mixture interpretation is tenable, the use of tag LD averages as source LD averages is appropriate, or that confidence-interval coverage is acceptable. 
 
 ### Additional estimation warnings
 
@@ -545,9 +545,9 @@ plot(result, uncertainty = TRUE)
 
 ![The same 15 traits with full one-standard-error bars.](https://raw.githubusercontent.com/MichelNivard/GCMSEM/92395c76206f6c2bbc470bb8001f1a854e1f43c1/tutorials/figures/original-polygenicity-uncertainty.png)
 
-Orange triangles identify analysis with at least one diagnostic flag. The two methods are based on the exact same input GWAS studies, so their errors are correlated but their are a cross valiadatino of twio ways to estimate effective polygenicity.
+Orange triangles identify analysis with at least one diagnostic flag. The two methods are based on the exact same input GWAS studies, so their errors are correlated but their are a cross validation of two ways to estimate effective polygenicity.
 
-Since the twp pielines methods and scores differ, ehe scatterplot measures agreement between independently configured pipelines. 
+Since the two pipelines methods and scores differ, the scatterplot measures agreement between independently configured pipelines. 
 
 ## 8. Reopen results and inspect provenance
 
